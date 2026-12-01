@@ -6,7 +6,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const base = process.env.VITE_BASE_PATH ?? '/resenha/';
+const base = process.env.VITE_BASE_PATH ?? (process.env.VERCEL ? '/' : '/resenha/');
 const normalizedBase = base.endsWith('/') ? base : `${base}/`;
 
 const html = `<!doctype html>

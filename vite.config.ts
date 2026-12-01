@@ -1,7 +1,8 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-const productionBase = process.env.VITE_BASE_PATH ?? '/resenha/';
+// No Vercel o site é servido na raiz; no GitHub Pages, em /resenha/.
+const productionBase = process.env.VITE_BASE_PATH ?? (process.env.VERCEL ? '/' : '/resenha/');
 
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? productionBase : '/',

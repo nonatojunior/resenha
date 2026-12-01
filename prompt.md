@@ -1,4 +1,4 @@
-# Prompt para OpenCode — Resenha Secreta: Quem é Quem no Grupo?
+# Prompt para — Resenha Secreta: Quem é Quem no Grupo?
 
 ## 1. Objetivo do projeto
 
