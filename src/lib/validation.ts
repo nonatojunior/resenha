@@ -45,7 +45,7 @@ export function validateRoomName(value: string): ValidationResult {
 
 export function validateAccessCode(value: string): ValidationResult {
   const code = value.trim();
-  if (code.length < 4) return fail('O código de acesso precisa ter pelo menos 4 caracteres.');
+  if (code.length < 6) return fail('O código de acesso precisa ter pelo menos 6 caracteres.');
   if (code.length > 16) return fail('O código de acesso pode ter no máximo 16 caracteres.');
   if (!/^[A-Za-z0-9]+$/.test(code)) return fail('Use apenas letras e números no código de acesso.');
   return ok;

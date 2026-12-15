@@ -56,9 +56,10 @@ describe('validateRoomName', () => {
 });
 
 describe('validateAccessCode', () => {
-  it('exige de 4 a 16 letras e números', () => {
+  it('exige de 6 a 16 letras e números', () => {
     expect(validateAccessCode('abc').valid).toBe(false);
-    expect(validateAccessCode('AB12').valid).toBe(true);
+    expect(validateAccessCode('AB12').valid).toBe(false);
+    expect(validateAccessCode('AB12CD').valid).toBe(true);
     expect(validateAccessCode('AB 12').valid).toBe(false);
     expect(validateAccessCode('A'.repeat(17)).valid).toBe(false);
   });

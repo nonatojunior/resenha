@@ -33,6 +33,14 @@ function parseAuthenticatedSession(data: unknown): AuthenticatedSession {
   return { token: record.token, session: parseSession(record.session) };
 }
 
+/** Erro devolvido no corpo da resposta de join_room (ex.: código de acesso incorreto). */
+export function joinFailure(data: unknown): AppError | null {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  const error = (data as Record<string, unknown>).error;
+  if (typeof error !== 'string' || !error) return null;
+  return toAppError(new Error(error));
+}
+
 function parseResults(data: unknown): ResultsData {
   const record = asRecord(data, 'resultados');
   if (!record.room || !Array.isArray(record.categories)) {
@@ -103,6 +111,10 @@ export class SupabaseRepository implements GameRepository {
       p_nickname: nickname,
       p_access_code: accessCode ?? null,
     });
+    // Com código errado, join_room responde { error } em vez de lançar exceção,
+    // para que a tentativa fique registrada no bloqueio de 15 minutos.
+    const failure = joinFailure(data);
+    if (failure) throw failure;
     return parseAuthenticatedSession(data);
   }
 

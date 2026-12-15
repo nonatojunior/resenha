@@ -21,5 +21,6 @@ $$;
 create schema if not exists extensions;
 SQL
 
-psql -h "$PSQL_HOST" -p "$PSQL_PORT" -U "$PSQL_USER" -v ON_ERROR_STOP=1 \
-  -f "$(dirname "$0")/../supabase/migrations/20261026000000_init.sql"
+for migration in "$(dirname "$0")"/../supabase/migrations/*.sql; do
+  psql -h "$PSQL_HOST" -p "$PSQL_PORT" -U "$PSQL_USER" -v ON_ERROR_STOP=1 -f "$migration"
+done

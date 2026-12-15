@@ -205,7 +205,7 @@ describe('DemoRepository — fluxo completo', () => {
   it('protege salas com código de acesso', async () => {
     const repository = new DemoRepository();
     const created = await repository.createRoom(
-      input({ visibility: 'code', accessCode: 'AB12' }),
+      input({ visibility: 'code', accessCode: 'AB12CD' }),
     );
     const code = created.session.room.code;
 
@@ -216,7 +216,7 @@ describe('DemoRepository — fluxo completo', () => {
     await expectAppError(repository.joinRoom(code, 'Bia'), 'ACCESS_CODE_REQUIRED');
     await expectAppError(repository.joinRoom(code, 'Bia', 'ZZZZ'), 'INVALID_ACCESS_CODE');
 
-    const guest = await repository.joinRoom(code, 'Bia', 'ab12');
+    const guest = await repository.joinRoom(code, 'Bia', 'ab12cd');
     expect(guest.session.room.participantCount).toBe(2);
   });
 
