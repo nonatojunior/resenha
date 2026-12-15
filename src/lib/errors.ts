@@ -18,6 +18,7 @@ export type AppErrorCode =
   | 'INVALID_CATEGORY'
   | 'INVALID_TARGET'
   | 'TOO_MANY_REQUESTS'
+  | 'TOO_MANY_ATTEMPTS'
   | 'INVALID_INPUT'
   | 'NETWORK_ERROR'
   | 'UNKNOWN';
@@ -42,6 +43,8 @@ const FRIENDLY_MESSAGES: Record<AppErrorCode, string> = {
   INVALID_CATEGORY: 'Essa categoria não está ativa nesta resenha.',
   INVALID_TARGET: 'Escolha uma pessoa que esteja participando desta resenha.',
   TOO_MANY_REQUESTS: 'Muitas tentativas em pouco tempo. Respira e tenta de novo.',
+  TOO_MANY_ATTEMPTS:
+    'Muitas tentativas com o código errado. A sala está bloqueada por 15 minutos para novas entradas.',
   INVALID_INPUT: 'Confira os campos preenchidos e tente novamente.',
   NETWORK_ERROR: 'A conexão deu uma cochilada. Verifique a internet e tente de novo.',
   UNKNOWN: 'Algo deu errado. Tente novamente em instantes.',

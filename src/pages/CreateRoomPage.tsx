@@ -363,7 +363,7 @@ export function CreateRoomPage() {
                   maxLength={16}
                   counter={`${accessCode.length}/16`}
                   error={errors.accessCode}
-                  hint="De 4 a 16 letras/números. Combine com o grupo por outro canal."
+                  hint="De 6 a 16 letras/números. Combine com o grupo por outro canal."
                   autoComplete="off"
                   required
                 />

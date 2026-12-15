@@ -337,14 +337,10 @@ begin
     raise exception 'TEST_FAIL: preview não informou o código de acesso';
   end if;
 
-  begin
-    perform public.join_room(current_setting('test.private_code'), 'Primo', 'ERRADO');
+  if (public.join_room(current_setting('test.private_code'), 'Primo', 'ERRADO')->>'error')
+     is distinct from 'INVALID_ACCESS_CODE' then
     raise exception 'TEST_FAIL: código de acesso incorreto foi aceito';
-  exception when others then
-    if sqlerrm <> 'INVALID_ACCESS_CODE' then
-      raise;
-    end if;
-  end;
+  end if;
 
   perform public.join_room(current_setting('test.private_code'), 'Primo', 'noel2026');
 end
